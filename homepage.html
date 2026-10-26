@@ -4,38 +4,70 @@
   <meta charset="utf-8">
   <title>Methamphetamine - Home Page</title>
   <link rel="icon" href="images/xi-jinping.png">
-  
-  <script>
-    function aaa() {
-      var i = 1;
-      while (i < 1000) {
-        var n = prompt("Type " + i);
-          if (n != i && n != null) {
-            alert("Wrong number!!! :(");
-            alert("We are starting over...");
-            i = 1;
-          } else if (n == null) {
-            break;
-        } else {
-          i++;
-        }
-      }
+  <link href="https://fonts.googleapis.com/css2?family=Merriweather:ital,opsz,wght@0,18..144,300..900;1,18..144,300..900&family=Sorts+Mill+Goudy:ital@0;1&display=swap" rel="stylesheet">
+  <style>
+    body {
+      font-family: "Sorts Mill Goudy", serif;
     }
+
+    #meth {
+      transition: transform 1s ease-in-out;
+      cursor: pointer;
+    }
+  </style>
+  <script>
+
+    clicks = 0;
+    var x = 0;
+    var rotation = 0;
+
+    function run() {
+      clicks++;
+      const meth = document.getElementById("meth");
+
+      if (clicks == 1) {
+        meth.style.scale = "1.1";
+        x += 30;
+        rotation += 360;
+      } else if (clicks == 2) {
+        meth.style.scale = "1.2";
+        x += 30;
+        rotation += 360;
+      } else if (clicks == 3) {
+        meth.style.scale = "1.4";
+        x += 60;
+        rotation += 720;
+      } else if (clicks == 4) {
+        meth.style.scale = "1.6";
+        x += 60;
+        rotation += 1440;
+      } else if (clicks == 5) {
+        meth.style.scale = "2";
+        x += 100;
+        meth.style.transition = "transform 2s ease-in-out";
+        rotation += 5760;
+        setTimeout(function() {
+          window.location.href = "game.html";
+        }, 1000);
+      }
+
+      meth.style.transform = `translateX(${x}px) rotate(${rotation}deg)`;
+    }
+
   </script>
 
 </head>
 <body>
   <h1>Welcome to the Methamphetamine</h1>
-  <img src="images/meth.png" width="500px" onclick="alert('WHY DID YOU CLICK ME!!!'); aaa();">
+  <h2>Click the meth to start</h2>
+  <img id="meth" src="images/meth.png" width="500px" onclick="run();">
   <br>
-  <h2>Mein Works</h2>
+  <h3>Mein Other Works</h3>
   <h3>
-    <div>
-        <ul>
-            <li><a href="brainfuck.html">Brainfuck</a></li>
-            <li><a href="fake_cookie_clicker.html">Cookie Clicker</a></li>
-            <li><a href="peetopia.html">Peetopia</a></li>
-        </ul>
-    </div>
+    <ul>
+      <li><a href="brainfuck.html">Brainfuck</a></li>
+      <li><a href="fake_cookie_clicker.html">Cookie Clicker</a></li>
+      <li><a href="peetopia.html">Peetopia</a></li>
+     </ul>
   </h3>
 </html>
