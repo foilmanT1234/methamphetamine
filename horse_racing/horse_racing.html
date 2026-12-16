@@ -1,0 +1,46 @@
+<!DOCTYPE HTML>
+<html>
+<head>
+    <title>Horse Racing</title>
+    <meta charset="utf-8">
+    <script src="script.js"></script>
+    <style>
+        img {
+            cursor: pointer;
+        }
+
+        img:hover {
+            filter: brightness(90%);
+        }
+    </style>
+</head>
+<body>
+    <h1>Horse Racing</h1>
+    <h2>Choose Your Horse:</h2>
+    <div>
+        <img src="images/horse1.png" width="200px" height="200px">
+        <img src="images/horse2.png" width="200px" height="200px">
+        <img src="images/horse3.png" width="200px" height="200px">
+        <br>
+        <img src="images/horse4.png" width="200px" height="200px">
+        <img src="images/horse5.png" width="200px" height="200px">
+        <img src="images/horse6.png" width="200px" height="200px">
+    </div>
+
+    <script>
+        function displayHorseDetails() {
+            const horseType = document.getElementById("horseType").value;
+            const horseImage = document.createElement("img");
+            horseImage.src = `horse${horseType}.png`;
+            horseImage.alt = `Horse ${horseType}`;
+            horseImage.width = 200;
+            horseImage.height = 200;
+
+            const existingImages = document.querySelectorAll("#horse img");
+            existingImages.forEach(img => img.remove());
+
+            document.getElementById("horse").appendChild(horseImage);
+        }
+    </script>
+</body>
+</html>
