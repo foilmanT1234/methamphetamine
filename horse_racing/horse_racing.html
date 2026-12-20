@@ -1,9 +1,11 @@
 <!DOCTYPE HTML>
 <html>
 <head>
-    <title>Horse Racing</title>
+    <title>JRA Horse Racing</title>
     <meta charset="utf-8">
     <script src="script.js"></script>
+    <link rel="icon" href="images/horse1.png">
+    <link href="https://fonts.googleapis.com/css2?family=Merriweather:ital,opsz,wght@0,18..144,300..900;1,18..144,300..900&family=Sorts+Mill+Goudy:ital@0;1&display=swap" rel="stylesheet">
     <style>
         img {
             cursor: pointer;
@@ -14,33 +16,46 @@
         }
     </style>
 </head>
-<body>
+<body style="font-family: 'Sorts Mill Goudy', serif;">
     <h1>Horse Racing</h1>
-    <h2>Choose Your Horse:</h2>
-    <div>
-        <img src="images/horse1.png" width="200px" height="200px">
-        <img src="images/horse2.png" width="200px" height="200px">
-        <img src="images/horse3.png" width="200px" height="200px">
+    <p>Balance: <span id="balance"></span></p>
+    <form id="ticket_form">
+        <div>
+            <label for="ticket_type">Your Betting Ticket: </label>
+            <select id="ticket_type" name="ticket_type">
+                <option value="win">Win (Pick the 1st-place horse)</option>
+                <option value="place">Place (Pick a horse to finish in the top 3)</option>
+                <option value="quinella">Quinella (Pick the 1st- and 2nd-place horses in either order)</option>
+                <option value="quinella_place">Quinella Place (Pick two horses to both finish in the top 3 in any order)</option>
+                <option value="exacta">Exacta (Pick the 1st- and 2nd-place horses in exact order)</option>
+                <option value="trio">Trio (Pick the top 3 horses in any order)</option>
+                <option value="trifecta">Trifecta (Pick the top 3 horses in exact order)</option>
+            </select>
+            <br>
+            <label for="ticket_quantity">Quantity: </label>
+            <input type="number" id="ticket_quantity" name="ticket_quantity" min="1" max="10" placeholder="1" value="1">
+        </div>
         <br>
-        <img src="images/horse4.png" width="200px" height="200px">
-        <img src="images/horse5.png" width="200px" height="200px">
-        <img src="images/horse6.png" width="200px" height="200px">
-    </div>
+        <button type="submit">Confirm</button>
+    </form>
 
     <script>
-        function displayHorseDetails() {
-            const horseType = document.getElementById("horseType").value;
-            const horseImage = document.createElement("img");
-            horseImage.src = `horse${horseType}.png`;
-            horseImage.alt = `Horse ${horseType}`;
-            horseImage.width = 200;
-            horseImage.height = 200;
+        var balance = 500;
+        document.getElementById("balance").textContent = balance;
 
-            const existingImages = document.querySelectorAll("#horse img");
-            existingImages.forEach(img => img.remove());
+        var ticket_type;
+        var ticket_quantity;
 
-            document.getElementById("horse").appendChild(horseImage);
-        }
+        const form = document.getElementById("ticket_form");
+        form.addEventListener("submit", function(event) {
+            event.preventDefault();
+            ticket_type = document.getElementById("ticket_type").value;
+            console.log("Ticket type:" + ticket_type)
+            ticket_quantity = document.getElementById("ticket_quantity").value;
+            console.log("Ticket quantity" + ticket_quantity)
+        });
     </script>
+
+    <canvas id="raceCanvas">
 </body>
 </html>
